@@ -14,7 +14,10 @@ def my_backend_cli(message, celsius):
     if celsius is not None:
         if message is not None:
             raise click.UsageError("Choose either --message or --celsius.")
-        fahrenheit = celsius_to_fahrenheit(celsius)
+        try:
+            fahrenheit = celsius_to_fahrenheit(celsius)
+        except ValueError as error:
+            raise click.BadParameter(str(error), param_hint="--celsius") from error
         click.echo(f"{celsius:g} °C = {fahrenheit:g} °F")
         return
 
