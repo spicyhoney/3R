@@ -11,7 +11,7 @@ def test_command_prints_the_temperature():
         text=True,
         timeout=10,
     )
-    assert result.stdout.strip() == "25 °C = 78 °F"
+    assert result.stdout.strip() == "25 °C = 77 °F"
 
 
 def test_command_rejects_temperature_below_absolute_zero():
